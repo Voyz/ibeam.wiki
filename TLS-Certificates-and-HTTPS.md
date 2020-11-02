@@ -257,6 +257,10 @@ Python [requests][requests-ssl] library allows you to set the `verify` parameter
 requests.get("https://localhost:5000/v1/api/one/user", verify='cacert.pem')
 ```
 
+----
+### Next
+Consider contributing to IBeam. Have a look at the [Roadmap][roadmap] to get started.
+
 [inputs-directory]: https://github.com/Voyz/ibeam/wiki/Inputs-Directory
 [gateway-configuration]: https://github.com/Voyz/ibeam/wiki/Gateway-Configuration
 [jre]: https://www.java.com/en/download/
@@ -268,3 +272,4 @@ requests.get("https://localhost:5000/v1/api/one/user", verify='cacert.pem')
 [curl-ssl]: https://curl.haxx.se/docs/sslcerts.html
 [urllib3]: https://urllib3.readthedocs.io/en/latest/
 [requests-ssl]: https://2.python-requests.org/en/master/user/advanced/#ssl-cert-verification
+[roadmap]: https://github.com/Voyz/ibeam#roadmap
