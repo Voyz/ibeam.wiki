@@ -1,4 +1,5 @@
-* [Home][home]
+[Home][home]
+
 #### Setup
 
 * [Installation and Startup][installation-and-startup]
