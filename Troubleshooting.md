@@ -12,10 +12,14 @@ ips:
     10.149.*
 ```
 
-Learn how to provide IBeam with a custom `conf.yaml` in [Gateway Configuration section](#gateway-configuration).
+Learn how to provide IBeam with a custom `conf.yaml` in [Gateway Configuration section][gateway-configuration].
 
 ## Hostname X doesn't match Y
 
 This should only appear if you use your own TLS certificates. It means your certificate was created without specifying the client host IP or DNS you're trying to communicate from. You will need to recreate your certificates including the IP or DNS of the machine you're communicating from.
 
-See the optional SAN specification in Step 1 of either [Keytool](CERTIFICATES_GUIDE.md#using-keytool) or [OpenSSL](CERTIFICATES_GUIDE.md#using-openssl) certificate generation.
+See the optional SAN specification in Step 1 of either [Keytool][using-keytool] or [OpenSSL][using-openssl] certificate generation.
+
+[gateway-configuration]: https://github.com/Voyz/ibeam/wiki/Gateway-Configuration
+[using-keytool]: https://github.com/Voyz/ibeam/wiki/TLS-Certificates-and-HTTPS#using-keytool
+[using-openssl]: https://github.com/Voyz/ibeam/wiki/TLS-Certificates-and-HTTPS#using-openssl
