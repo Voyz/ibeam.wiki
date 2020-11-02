@@ -30,8 +30,6 @@ requests.get("https://localhost:5000/v1/api/one/user", verify=False)
 
 This is a guide on setting up TLS certificates in IBeam.
 
-See [IBeam's GitHub][ibeam-github] page for the remaining documentation.
-
 This documentation includes:
 
 * [Overview](#overview)
@@ -45,8 +43,8 @@ This documentation includes:
 ## <a name="overview"></a>Overview 
 Gateway (and as such IBeam) supports providing your own certificate and using it for HTTPS verification. Unfortunately, it isn't very straightforward. Make sure to familiarize yourself with the following before proceeding:
 
-* [Inputs Directory](https://github.com/Voyz/ibeam#inputs-directory)
-* [Gateway Configuration](https://github.com/Voyz/ibeam#gateway-configuration)
+* [Inputs Directory][inputs-directory]
+* [Gateway Configuration][gateway-configuration]
 
 In short, to enable custom certificates' support you will need to:
 
@@ -60,13 +58,13 @@ Gateway is a Java application which requires a [Java KeyStore][jks] (.jks) certi
 
 As a result you will need to provide both `cacert.jks` and `cacert.pem` certificates. The `cacert.jks` is used by the Gateway, while the `cacert.pem` is used by IBeam to communicate with the Gateway.
 
-Upon startup, IBeam will look for `cacert.jks` and `cacert.pem` files in the [Inputs Directory](https://github.com/Voyz/ibeam#inputs-directory). If none are found, IBeam will use the [default TLS certificate](https://github.com/Voyz/ibeam#default-tls-certificate) and ignore certificate verification.
+Upon startup, IBeam will look for `cacert.jks` and `cacert.pem` files in the [Inputs Directory][inputs-directory]. If none are found, IBeam will use the [default TLS certificate](#default-tls-certificate) and ignore certificate verification.
 
 You can read more about generating right certificates in [Generating Certificates](#generating-certificates).
 
 ## <a name="certificates-in-conf-yaml"></a>Certificates in Conf.yaml
 
-Apart from [providing the certificates](#two-certificates) using the Inputs Directory, you also need to [provide an altered `conf.yaml`](https://github.com/Voyz/ibeam#gateway-configuration) file to tell Gateway to use your `cacert.jks` certificate instead of the default one.
+Apart from [providing the certificates](#two-certificates) using the Inputs Directory, you also need to [provide an altered `conf.yaml`][gateway-configuration] file to tell Gateway to use your `cacert.jks` certificate instead of the default one.
 
 To do so, change the following two fields in `conf.yaml`:
 
@@ -131,9 +129,6 @@ Keytool is a Java tool shipped with [Java Runtime Environment][jre] (JRE). It ca
 1. Finally, Keytool will ask you for the key password. You may simply hit return to use the same password as specified in the `-storepass` flag in Step 1. DO NOT provide a different password than YOUR_CERTIFICATE_PASSWORD specified above.
 
 1. You should now have the `cacert.jks` file generated in your current directory.
-
-
-
 
 
 #### Convert JKS to PEM
@@ -257,6 +252,8 @@ Python [requests][requests-ssl] library allows you to set the `verify` parameter
 requests.get("https://localhost:5000/v1/api/one/user", verify='cacert.pem')
 ```
 
+[inputs-directory]: https://github.com/Voyz/ibeam/wiki/Inputs-Directory
+[gateway-configuration]: https://github.com/Voyz/ibeam/wiki/Gateway-Configuration
 [jre]: https://www.java.com/en/download/
 [pem]: https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail
 [pkcs]: https://en.wikipedia.org/wiki/PKCS
