@@ -14,6 +14,10 @@ docker run -v /host/path/to/inputs:/container/path/to/inputs [OTHER_OPTIONS] voy
 
 Remember that `/container/path/to/inputs` must be pointed to by `IBEAM_INPUTS_DIR` environment variable in the container.
 
+----
+#### Next
+Learn about [Gateway Configuration][gateway-configuration]
+
 [gateway-configuration]: https://github.com/Voyz/ibeam/wiki/Gateway-Configuration
 [proprietary-tls-certificate]: https://github.com/Voyz/ibeam/wiki/TLS-Certificates-and-HTTPS#proprietary-tls-certificates
 [docker-volumes]: https://docs.docker.com/storage/volumes/
