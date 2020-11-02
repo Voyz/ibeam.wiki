@@ -53,7 +53,7 @@ To facilitate custom usage and become more future-proof, IBeam expects the follo
 | `IBEAM_MAINTENANCE_INTERVAL` | 60 | How many seconds between each maintenance. |
 | `IBEAM_LOG_LEVEL` | INFO | Verbosity level of the logger used. |
 
-[fernet]: https://cryptography.io/en/latest/fernet/
+[fernet]: https://cryptography.io/en/3.2.1/fernet/
 [gateway]: https://interactivebrokers.github.io/cpwebapi/
 [jre]: https://www.java.com/en/download/
 [chrome]: https://www.google.com/chrome/
