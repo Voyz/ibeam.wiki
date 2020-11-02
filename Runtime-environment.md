@@ -53,9 +53,16 @@ To facilitate custom usage and become more future-proof, IBeam expects the follo
 | `IBEAM_MAINTENANCE_INTERVAL` | 60 | How many seconds between each maintenance. |
 | `IBEAM_LOG_LEVEL` | INFO | Verbosity level of the logger used. |
 
+----
+#### Next
+Learn about [Inputs Directory][inputs-directory] and [Gateway Configuration][gateway-configuration]
+
+
 [fernet]: https://cryptography.io/en/3.2.1/fernet/
 [gateway]: https://interactivebrokers.github.io/cpwebapi/
 [jre]: https://www.java.com/en/download/
 [chrome]: https://www.google.com/chrome/
 [chrome-driver]: https://chromedriver.chromium.org/downloads
 [paper-account]: https://guides.interactivebrokers.com/am/am/manageaccount/aboutpapertradingaccounts.htm
+[gateway-configuration]: https://github.com/Voyz/ibeam/wiki/Gateway-Configuration
+[inputs-directory]: https://github.com/Voyz/ibeam/wiki/Inputs-Directory
