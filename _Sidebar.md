@@ -1,9 +1,18 @@
 # [Home][home]
-# Setup
+### Setup
 
 * [Installation and Startup][installation-and-startup]
 * [Runtime Environment][runtime-environment]
 
 
+### Advanced
+
+* [Inputs Directory][inputs-directory]
+* [Gateway Configuration][gateway-configuration]
+
+
+[home]: https://github.com/Voyz/ibeam/wiki
 [installation-and-startup]: https://github.com/Voyz/ibeam/wiki/Installation-and-startup
 [runtime-environment]: https://github.com/Voyz/ibeam/wiki/Runtime-environment
+[gateway-configuration]: https://github.com/Voyz/ibeam/wiki/Gateway-Configuration
+[inputs-directory]: https://github.com/Voyz/ibeam/wiki/Inputs-Directory
