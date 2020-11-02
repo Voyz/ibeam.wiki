@@ -1,5 +1,5 @@
 
-#### Access Denied.
+## Access Denied.
 
 `Access Denied.` is a cryptic message that Gateway sends when it receives a request from an IP address it doesn't allow requests from. To fix it specify your client's IP address in the `conf.yaml` under `ips/allow` and ensure your IP is not listed in `ips/deny`.
 
@@ -14,7 +14,7 @@ ips:
 
 Learn how to provide IBeam with a custom `conf.yaml` in [Gateway Configuration section](#gateway-configuration).
 
-#### Hostname X doesn't match Y
+## Hostname X doesn't match Y
 
 This should only appear if you use your own TLS certificates. It means your certificate was created without specifying the client host IP or DNS you're trying to communicate from. You will need to recreate your certificates including the IP or DNS of the machine you're communicating from.
 
