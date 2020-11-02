@@ -58,8 +58,12 @@ Verify the Gateway is running as standalone by calling:
 curl -X GET "https://localhost:5000/v1/api/one/user" -k
 ```
 
-You will need additional environment requirements to run IBeam standalone. Read more about it in [Standalone Environment](#standalone-environment)
+You will need additional environment requirements to run IBeam standalone. Read more about it in [Standalone Environment][standalone-environment]
 
 ### Once started
 
 Once the Gateway is running and authenticated you can communicate with it like you would normally. Please refer to [Interactive Brokers' documentation][gateway] for more.
+
+[docker-envs]: https://docs.docker.com/engine/reference/commandline/run/#set-environment-variables--e---env---env-file
+[standalone-environment]: https://github.com/Voyz/ibeam/wiki/Runtime-environment#standalone-environment
+[gateway]: https://interactivebrokers.github.io/cpwebapi/
