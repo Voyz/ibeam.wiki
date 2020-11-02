@@ -9,6 +9,11 @@
 
 * [Inputs Directory][inputs-directory]
 * [Gateway Configuration][gateway-configuration]
+* [TLS Certificates and HTTPS][tls-and-https]
+
+----
+
+* [Troubleshooting][troubleshooting]
 
 
 [home]: https://github.com/Voyz/ibeam/wiki
@@ -16,3 +21,5 @@
 [runtime-environment]: https://github.com/Voyz/ibeam/wiki/Runtime-environment
 [gateway-configuration]: https://github.com/Voyz/ibeam/wiki/Gateway-Configuration
 [inputs-directory]: https://github.com/Voyz/ibeam/wiki/Inputs-Directory
+[tls-and-https]: https://github.com/Voyz/ibeam/wiki/TLS-Certificates-and-HTTPS
+[troubleshooting]: https://github.com/Voyz/ibeam/wiki/Troubleshooting
