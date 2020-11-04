@@ -30,6 +30,12 @@ This Wiki is the official documentation of IBeam.
   * [Troubleshooting][troubleshooting]
 
 
+----
+#### Next
+Learn about [Installation and Startup][installation-and-startup].
+
+
+
 [home]: https://github.com/Voyz/ibeam/wiki
 [installation-and-startup]: https://github.com/Voyz/ibeam/wiki/Installation-and-startup
 [runtime-environment]: https://github.com/Voyz/ibeam/wiki/Runtime-environment
