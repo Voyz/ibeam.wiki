@@ -184,7 +184,7 @@ You should now have `cacert.jks`, `cacert.p12` and `cacert.pem`. You will only n
    
 1. You will be asked for a password. This is the password you will need to [provide in the `sslPwd` field of the `conf.yaml`](#certificates-in-conf-yaml). You will need to use this same password in later steps.
 
-1. You should now have `key.pem` and `cert.pem`files in your current directory.
+1. You should now have `key.pem` and `cert.pem` files in your current directory.
 
 1. Combine `key.pem` and `cert.pem` to create `cacert.pem`:
 
