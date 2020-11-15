@@ -52,6 +52,9 @@ To facilitate custom usage and become more future-proof, IBeam expects the follo
 | `IBEAM_SUCCESS_EL_TEXT` | Client login succeeds | HTML element text indicating successful authentication. |
 | `IBEAM_MAINTENANCE_INTERVAL` | 60 | How many seconds between each maintenance. |
 | `IBEAM_LOG_LEVEL` | INFO | Verbosity level of the logger used. |
+| `IBEAM_REQUEST_RETRIES` | 1 | How many times to reattempt a request to the gateway. |
+| `IBEAM_REQUEST_TIMEOUT` | 15 | How many seconds to wait for a request to complete. |
+| `IBEAM_OAUTH_TIMEOUT` | 15 | How many seconds to wait for the OAuth login request to complete. |
 
 ----
 #### Next
