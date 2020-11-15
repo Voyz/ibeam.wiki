@@ -24,6 +24,8 @@ See the optional SAN specification in Step 1 of either [Keytool][using-keytool] 
 
 Currently IBeam does not handle two-factor authentication and given its nature it is unlikely we will be able to handle it gracefully. If your account is required to perform two-factor authentication on login, you will need to complete it every time IBeam attempts to authenticate.
 
+If you need more time to complete two-factor authentication you can increase the login timeouts using `IBEAM_OAUTH_TIMEOUT` and `IBEAM_REQUEST_TIMEOUT` variables.
+
 [gateway-configuration]: https://github.com/Voyz/ibeam/wiki/Gateway-Configuration
 [using-keytool]: https://github.com/Voyz/ibeam/wiki/TLS-Certificates-and-HTTPS#using-keytool
 [using-openssl]: https://github.com/Voyz/ibeam/wiki/TLS-Certificates-and-HTTPS#using-openssl
