@@ -47,7 +47,7 @@ Following exclusive flags can be provided when running the starter script:
 * `-s`, `--start` - Start the gateway if not already running.
 * `-t`, `--tickle` - Tickle the gateway.
 * `-u`, `--user` - Get the user info.
-* `-l`, `--validate` - Validate authentication.
+* `-c`, `--check` - Check if session is authenticated.
 
 Additionally the following flag can be supplied with any other flags to log additional runtime information:
 
