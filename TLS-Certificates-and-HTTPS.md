@@ -270,6 +270,7 @@ Consider contributing to IBeam. Have a look at the [Roadmap][roadmap] to get sta
 [openssl]: https://www.openssl.org/
 [ibeam-github]: https://github.com/Voyz/ibeam
 [curl-ssl]: https://curl.haxx.se/docs/sslcerts.html
+[curl-k]: https://curl.haxx.se/docs/manpage.html#-k
 [urllib3]: https://urllib3.readthedocs.io/en/latest/
 [requests-ssl]: https://2.python-requests.org/en/master/user/advanced/#ssl-cert-verification
 [roadmap]: https://github.com/Voyz/ibeam#roadmap
