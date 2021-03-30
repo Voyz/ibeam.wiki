@@ -14,6 +14,8 @@ ips:
 
 Learn how to provide IBeam with a custom `conf.yaml` in [Gateway Configuration section][gateway-configuration].
 
+This error can also appear when communicating with a locally running IBeam image using 'localhost' as the hostname of your request. To fix this, ensure `172.17.0.*` is listed in the `ips/allow`. See [#15][#15] for more.
+
 ## Hostname X doesn't match Y
 
 This should only appear if you use your own TLS certificates. It means your certificate was created without specifying the client host IP or DNS you're trying to communicate from. You will need to recreate your certificates including the IP or DNS of the machine you're communicating from.
@@ -29,3 +31,4 @@ We're currently working on implementing 2FA handling. Please follow [this PR][tw
 [using-openssl]: https://github.com/Voyz/ibeam/wiki/TLS-Certificates-and-HTTPS#using-openssl
 [opt-env-vars]: https://github.com/Voyz/ibeam/wiki/Runtime-environment#optional-environment-variables
 [two_fa_pr]: https://github.com/Voyz/ibeam/pull/12
+[#15]: https://github.com/Voyz/ibeam/issues/15
