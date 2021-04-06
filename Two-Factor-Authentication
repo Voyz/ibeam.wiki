@@ -1,8 +1,8 @@
 While the Gateway doesn't support any interface for two-factor authentication (2FA), IBeam provides a method for attempting to complete the 2FA in various forms.
 
-It is done by stopping the authentication process while the 2FA request is detected and launching a callback (either built-in or custom) which will acquire the 2FA code and return it back to authentication process. Upon receiving a correct code, IBeam will input it into the 2FA form and continue with the authentication.
+It is done by stopping the authentication process while the 2FA request is detected and launching a callback which will acquire the 2FA code and return it back to authentication process. Upon receiving a correct code, IBeam will input it into the 2FA form and continue with the authentication.
 
-Currently, there are two built-in handlers for 2FA, however IBeam also allows you to provide your own custom 2FA handler using [Input Directory][inputs-directory].
+Currently, there are two built-in handlers for 2FA, however IBeam also allows you to provide your own custom 2FA handler using [Inputs Directory][inputs-directory].
 
 You can select which handler you want to use by setting the `IBEAM_TWO_FA_HANDLER` environment variable to:
 
@@ -12,10 +12,10 @@ You can select which handler you want to use by setting the `IBEAM_TWO_FA_HANDLE
 
 ## Built-in 2FA Handlers
 
-IBeam provides two 2FA handlers:
+IBeam comes with two built-in 2FA handlers:
 
-* Google Messages Handler - using Google Messages 
-* External Request Handler - performing an external HTTP request
+* Google Messages Handler - acquiring the code from an SMS at Google Messages 
+* External Request Handler - acquiring the code through an external HTTP request
 
 #### Google Messages Handler
 
@@ -33,7 +33,7 @@ From then on, upon 2FA request IBeam will access that Google Messages account an
 1. Set `IBEAM_TWO_FA_HANDLER` to `EXTERNAL_REQUEST`.
 1. Expects any 2FA method.
 
-This handler expects you to have a form of acquiring the 2FA code outside of IBeam, where IBeam only attempts to request it from an external server using HTTP.
+External Request Handler will request the code from an external server using HTTP. It is expected that you have a form of acquiring the 2FA code independently of IBeam.
 
 You can provide the following environment variables for the HTTP request:
 
@@ -41,17 +41,49 @@ You can provide the following environment variables for the HTTP request:
 | ---  | ----- | --- |
 | `IBEAM_EXTERNAL_REQUEST_METHOD` | GET | Method to use by the external request 2FA handler. |
 | `IBEAM_EXTERNAL_REQUEST_URL` | None | URL to use by the external request 2FA handler. |
-| `IBEAM_EXTERNAL_REQUEST_TIMEOUT` | 300 | URL to use by the external request 2FA handler. |
-| `IBEAM_EXTERNAL_REQUEST_PARAMS` | None | Params to use by the external request 2FA handler. |
-| `IBEAM_EXTERNAL_REQUEST_HEADERS` | None | Headers to use by the external request 2FA handler. |
+| `IBEAM_EXTERNAL_REQUEST_TIMEOUT` | 300 | Timeout for the external 2FA request. |
+| `IBEAM_EXTERNAL_REQUEST_PARAMS` | None | JSON-formatted params to use by the external request 2FA handler. |
+| `IBEAM_EXTERNAL_REQUEST_HEADERS` | None | JSON-formatted  headers to use by the external request 2FA handler. |
+
+For example:
+
+* `IBEAM_EXTERNAL_REQUEST_METHOD`: POST
+* `IBEAM_EXTERNAL_REQUEST_URL`: https://my-example-server.com/ibkr-two-fa
+* `IBEAM_EXTERNAL_REQUEST_TIMEOUT`: 120
+* `IBEAM_EXTERNAL_REQUEST_PARAMS`: {'example_json_key': 'example_json_value'}
+* `IBEAM_EXTERNAL_REQUEST_HEADERS`: {'Content-Type': 'text/plain'}
 
 ## Custom 2FA Handler
 
-Set `IBEAM_TWO_FA_HANDLER` to `CUSTOM_HANDLER` to use it.
+1. Set `IBEAM_TWO_FA_HANDLER` to `CUSTOM_HANDLER` to use it.
+1. Expects any 2FA method.
 
+IBeam supports using your own custom 2FA handler class provided through the [Inputs Directory][inputs-directory] that will be used to acquire the 2FA code. This class must inherit from `ibeam.src.two_fa_handlers.two_fa_handler.TwoFaHandler` and implement the method `get_two_fa_code` which will be called to acquire the code.
 
+Once you create the custom 2FA handler class, place it in the [Inputs Directory][inputs-directory] and specify its fully qualified name as `IBEAM_CUSTOM_TWO_FA_HANDLER` environment variable following the pattern: MODULE_NAME.CLASS_NAME. For example, for a class CustomTwoFaHandler located in a file called 'custom_two_fa_handler.py' you'd set the environment variable as `custom_two_fa_handler.CustomTwoFaHandler`.
 
-This process is not using an officially supported automatic interface, therefore 2FA support is provided on basis of our best attempts to manually perform the 2FA code acquisition and input. We provide no guarantee that the process will always complete or prevent account lock-outs due to unsuccessful attempts - although IBeam will attempt to minimise the probability of this happening.
+IBeam will not make any assumptions about this class or the `get_two_fa_code` method, other than that it will return the 2FA code. Make sure that it doesn't block the execution of IBeam indefinitely upon failure.
+
+Additionally, to provide more runtime logging information you can implement the `__str__` method which IBeam will use to log your custom 2FA handler before execution. 
+
+ 
+## TODO NAME
+
+The 2FA process is not using an officially supported automatic interface, therefore 2FA support is provided on basis of our best attempts to automatically perform the 2FA code acquisition and input. We provide no guarantee that the process will always complete or prevent account lock-outs due to unsuccessful attempts - although IBeam will attempt to minimise the probability of this happening.
+
+### Restrictions
+
+Due to implied volatility of the 2FA authentication process, IBeam has a number of built-in security measures that should minimise issues caused by invalid authentication:
+
+#### Strict 2FA Code
+
+By default IBeam will parse the 2FA code returned by the handlers and accept only codes that are made of 6 digits (although both `int` and `str` are valid codes). You can disable this check by setting `IBEAM_STRICT_TWO_FA_CODE` to `False`.
+
+#### Maximum failed attempts
+
+As of writing this, IBKR performs a 24-hour lock-out on an account upon 10 consecutive unsuccessful login attempts. Any successful login resets this counter.
+
+To  
 
 
 [inputs-directory]: https://github.com/Voyz/ibeam/wiki/Inputs-Directory
