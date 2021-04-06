@@ -1,0 +1,57 @@
+While the Gateway doesn't support any interface for two-factor authentication (2FA), IBeam provides a method for attempting to complete the 2FA in various forms.
+
+It is done by stopping the authentication process while the 2FA request is detected and launching a callback (either built-in or custom) which will acquire the 2FA code and return it back to authentication process. Upon receiving a correct code, IBeam will input it into the 2FA form and continue with the authentication.
+
+Currently, there are two built-in handlers for 2FA, however IBeam also allows you to provide your own custom 2FA handler using [Input Directory][inputs-directory].
+
+You can select which handler you want to use by setting the `IBEAM_TWO_FA_HANDLER` environment variable to:
+
+* `GOOGLE_MSG` - for Google Messages Handler
+* `EXTERNAL_REQUEST` - for External Request Handler
+* `CUSTOM_HANDLER` - for Custom 2FA Handler
+
+## Built-in 2FA Handlers
+
+IBeam provides two 2FA handlers:
+
+* Google Messages Handler - using Google Messages 
+* External Request Handler - performing an external HTTP request
+
+#### Google Messages Handler
+
+1. Set `IBEAM_TWO_FA_HANDLER` to `GOOGLE_MSG`.
+1. Expects a SMS 2FA method to be used. 
+
+Google Messages can be used to receive the 2FA SMS code. 
+
+When IBeam first runs with this handler, it will generate a unique URL that you need to access to complete the Google Messages registration.
+
+From then on, upon 2FA request IBeam will access that Google Messages account and read the most recent SMS, content of which will be parsed for the 2FA code.
+
+#### External Request Handler
+
+1. Set `IBEAM_TWO_FA_HANDLER` to `EXTERNAL_REQUEST`.
+1. Expects any 2FA method.
+
+This handler expects you to have a form of acquiring the 2FA code outside of IBeam, where IBeam only attempts to request it from an external server using HTTP.
+
+You can provide the following environment variables for the HTTP request:
+
+| Variable name | Default value | Description |
+| ---  | ----- | --- |
+| `IBEAM_EXTERNAL_REQUEST_METHOD` | GET | Method to use by the external request 2FA handler. |
+| `IBEAM_EXTERNAL_REQUEST_URL` | None | URL to use by the external request 2FA handler. |
+| `IBEAM_EXTERNAL_REQUEST_TIMEOUT` | 300 | URL to use by the external request 2FA handler. |
+| `IBEAM_EXTERNAL_REQUEST_PARAMS` | None | Params to use by the external request 2FA handler. |
+| `IBEAM_EXTERNAL_REQUEST_HEADERS` | None | Headers to use by the external request 2FA handler. |
+
+## Custom 2FA Handler
+
+Set `IBEAM_TWO_FA_HANDLER` to `CUSTOM_HANDLER` to use it.
+
+
+
+This process is not using an officially supported automatic interface, therefore 2FA support is provided on basis of our best attempts to manually perform the 2FA code acquisition and input. We provide no guarantee that the process will always complete or prevent account lock-outs due to unsuccessful attempts - although IBeam will attempt to minimise the probability of this happening.
+
+
+[inputs-directory]: https://github.com/Voyz/ibeam/wiki/Inputs-Directory

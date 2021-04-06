@@ -5,6 +5,7 @@ Currently the following files are recognised and supported:
 * conf.yaml - for [Gateway configuration][gateway-configuration]
 * cacert.jks - for [TLS certificate support][proprietary-tls-certificate]
 * cacert.pem - for [TLS certificate support][proprietary-tls-certificate]
+* custom 2FA handlers
 
 When using IBeam as a Docker image, you can pass the files to your container by [mounting a volume][docker-volumes] on runtime:
 

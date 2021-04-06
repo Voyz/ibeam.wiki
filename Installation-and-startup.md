@@ -39,6 +39,8 @@ The entrypoint of IBeam is the `ibeam_starter.py` script. When called without an
 python ibeam_starter.py
 ```
 
+Note that you will need additional environment requirements to run IBeam standalone. Read more about it in [Standalone Environment][standalone-environment]
+
 Following exclusive flags can be provided when running the starter script:
 
 * `-a`, `--authenticate` - Authenticate the currently running gateway.
@@ -57,8 +59,6 @@ Verify the Gateway is running as standalone by calling:
 ```posh
 curl -X GET "https://localhost:5000/v1/api/one/user" -k
 ```
-
-You will need additional environment requirements to run IBeam standalone. Read more about it in [Standalone Environment][standalone-environment]
 
 ### Once started
 
