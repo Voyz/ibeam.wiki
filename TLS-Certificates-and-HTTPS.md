@@ -48,7 +48,7 @@ This documentation includes:
 ## <a name="overview"></a>Overview 
 Gateway (and as such IBeam) supports providing your own certificate and using it for HTTPS verification. Unfortunately, it isn't very straightforward. Make sure to familiarize yourself with the following before proceeding:
 
-* [Inputs Directory][inputs-directory]
+* [Inputs And Outputs][inputs-and-outputs]
 * [Gateway Configuration][gateway-configuration]
 
 In short, to enable custom certificates' support you will need to:
@@ -261,7 +261,8 @@ requests.get("https://localhost:5000/v1/api/one/user", verify='cacert.pem')
 ### Next
 Consider contributing to IBeam. Have a look at the [Roadmap][roadmap] to get started.
 
-[inputs-directory]: https://github.com/Voyz/ibeam/wiki/Inputs-Directory
+[inputs-directory]: https://github.com/Voyz/ibeam/wiki/Inputs-And-Outputs#inputs-directory
+[inputs-and-outputs]: https://github.com/Voyz/ibeam/wiki/Inputs-And-Outputs
 [gateway-configuration]: https://github.com/Voyz/ibeam/wiki/Gateway-Configuration
 [jre]: https://www.java.com/en/download/
 [pem]: https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail

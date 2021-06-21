@@ -64,6 +64,8 @@ curl -X GET "https://localhost:5000/v1/api/one/user" -k
 
 Once the Gateway is running and authenticated you can communicate with it like you would normally. Please refer to [Interactive Brokers' documentation][gateway] for more.
 
+IBeam comes with an example [verify_connection.py][verify-connection-file] file which performs basic communication with the Gateway using commonly available libraries.
+
 ----
 #### Next
 Learn about [Runtime Environment][runtime-environment]
@@ -72,3 +74,4 @@ Learn about [Runtime Environment][runtime-environment]
 [runtime-environment]: https://github.com/Voyz/ibeam/wiki/Runtime-environment
 [standalone-environment]: https://github.com/Voyz/ibeam/wiki/Runtime-environment#standalone-environment
 [gateway]: https://interactivebrokers.github.io/cpwebapi/
+[verify-connection-file]: https://github.com/Voyz/ibeam/blob/master/support/verify_connection.py

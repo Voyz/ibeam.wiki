@@ -1,3 +1,5 @@
+## <a name="inputs-directory"></a> Inputs Directory
+
 IBeam will look for a directory specified in the `IBEAM_INPUTS_DIR` environment variable (`/srv/inputs` by default). This directory is used by IBeam to provide files required by the Gateway. Note that these files will override any existing files if there is a conflict. 
 
 Currently the following files are recognised and supported:
@@ -15,10 +17,15 @@ docker run -v /host/path/to/inputs:/container/path/to/inputs [OTHER_OPTIONS] voy
 
 Remember that `/container/path/to/inputs` must be pointed to by `IBEAM_INPUTS_DIR` environment variable in the container.
 
+## <a name="outputs-directory"></a>Outputs Directory
+
+IBeam will use the directory specified as `IBEAM_OUTPUTS_DIR` to output information about its process. 
+
 ----
 #### Next
-Learn about [Gateway Configuration][gateway-configuration]
+Learn about [IBeam Configuration][ibeam-configuration] and [Gateway Configuration][gateway-configuration]
 
+[ibeam-configuration]: https://github.com/Voyz/ibeam/wiki/Gateway-Configuration
 [gateway-configuration]: https://github.com/Voyz/ibeam/wiki/Gateway-Configuration
 [proprietary-tls-certificate]: https://github.com/Voyz/ibeam/wiki/TLS-Certificates-and-HTTPS#proprietary-tls-certificates
 [docker-volumes]: https://docs.docker.com/storage/volumes/

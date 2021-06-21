@@ -1,6 +1,6 @@
 Gateway uses a `conf.yaml` file as the configuration API. At the moment there is no documentation on that configuration file, however luckily most fields are self-explanatory. Using it you may alter the behaviour of the Gateway, for instance by changing the port it will listen on or allowing additional IP addresses to communicate from. 
 
-IBeam allows you to provide your own configuration file using the [Inputs Directory][inputs-directory]. Note that IBeam will use the `conf.yaml` file provided to overwrite the existing `conf.yaml` in the `root` subdirectory of Gateway, specified in the `IBEAM_GATEWAY_DIR` environment variable.
+IBeam allows you to provide your own configuration file using the [Inputs Directory][inputs-and-outputs]. Note that IBeam will use the `conf.yaml` file provided to overwrite the existing `conf.yaml` in the `root` subdirectory of Gateway, specified in the `IBEAM_GATEWAY_DIR` environment variable.
 
 If using IBeam in standalone mode, you may edit the `conf.yaml` file directly in the Gateway's `root` folder.
 
@@ -13,23 +13,24 @@ proxyRemoteSsl: true
 proxyRemoteHost: "https://api.ibkr.com"
 listenPort: 5000
 listenSsl: true
+ccp: false
 svcEnvironment: "v1"
 sslCert: "vertx.jks"
 sslPwd: "mywebapi"
 authDelay: 3000
 portalBaseURL: ""
 serverOptions:
-  blockedThreadCheckInterval: 1000000
-  eventLoopPoolSize: 20
-  workerPoolSize: 20
-  maxWorkerExecuteTime: 100
-  internalBlockingPoolSize: 20
+    blockedThreadCheckInterval: 1000000
+    eventLoopPoolSize: 20
+    workerPoolSize: 20
+    maxWorkerExecuteTime: 100
+    internalBlockingPoolSize: 20
 cors:
-  origin.allowed: "*"
-  allowCredentials: false
+    origin.allowed: "*"
+    allowCredentials: false
 webApps:
-  - name: "demo"
-    index: "index.html"
+    - name: "demo"
+      index: "index.html"
 ips:
   allow:
     - 192.*
@@ -43,7 +44,8 @@ ips:
 
 ----
 #### Next
-Learn about [TLS Certificates and HTTPS][tls-and-https]
+Learn about [TLS Certificates and HTTPS][tls-and-https] or [Two-Factor Authentication][two-fa]
 
-[inputs-directory]: https://github.com/Voyz/ibeam/wiki/Inputs-Directory
+[inputs-and-outputs]: https://github.com/Voyz/ibeam/wiki/Inputs-And-Outputs
 [tls-and-https]: https://github.com/Voyz/ibeam/wiki/TLS-Certificates-and-HTTPS
+[two-fa]: https://github.com/Voyz/ibeam/wiki/Two-Factor-Authentication

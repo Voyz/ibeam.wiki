@@ -20,13 +20,18 @@ IBeam comes with two built-in 2FA handlers:
 #### Google Messages Handler
 
 1. Set `IBEAM_TWO_FA_HANDLER` to `GOOGLE_MSG`.
-1. Expects a SMS 2FA method to be used. 
+1. Open [Google Messages][google-messages] app and tap settings (⋮) menu at the top right.
+1. Tap "Messages for web" and then "QR code scanner"
+1. Run IBeam and you will be presented with a URL to a QR code.
+1. Open the URL in a browser and scan the resulting QR code with your phone.
 
 Google Messages can be used to receive the 2FA SMS code. 
 
 When IBeam first runs with this handler, it will generate a unique URL that you need to access to complete the Google Messages registration.
 
 From then on, upon 2FA request IBeam will access that Google Messages account and read the most recent SMS, content of which will be parsed for the 2FA code.
+
+The integration functions by looking for an "unread" (bolded) message on your phone with a verification code from Interactive Brokers. If you accidentally read/open this message using your phone before IBeam finds it, you will have to wait for the timeout and second attempt.
 
 #### External Request Handler
 
@@ -42,7 +47,8 @@ You can provide the following environment variables for the HTTP request:
 | `IBEAM_EXTERNAL_REQUEST_METHOD` | GET | Method to use by the external request 2FA handler. |
 | `IBEAM_EXTERNAL_REQUEST_URL` | None | URL to use by the external request 2FA handler. |
 | `IBEAM_EXTERNAL_REQUEST_TIMEOUT` | 300 | Timeout for the external 2FA request. |
-| `IBEAM_EXTERNAL_REQUEST_PARAMS` | None | JSON-formatted params to use by the external request 2FA handler. |
+| `IBEAM_EXTERNAL_REQUEST_PARAMS` | None | JSON-formatted URL params to use by the external request 2FA handler. |
+| `IBEAM_EXTERNAL_REQUEST_DATA` | None | JSON-formatted POST data to use by the external request 2FA handler. |
 | `IBEAM_EXTERNAL_REQUEST_HEADERS` | None | JSON-formatted  headers to use by the external request 2FA handler. |
 
 For example:
@@ -50,8 +56,9 @@ For example:
 * `IBEAM_EXTERNAL_REQUEST_METHOD`: POST
 * `IBEAM_EXTERNAL_REQUEST_URL`: https://my-example-server.com/ibkr-two-fa
 * `IBEAM_EXTERNAL_REQUEST_TIMEOUT`: 120
-* `IBEAM_EXTERNAL_REQUEST_PARAMS`: {'example_json_key': 'example_json_value'}
-* `IBEAM_EXTERNAL_REQUEST_HEADERS`: {'Content-Type': 'text/plain'}
+* `IBEAM_EXTERNAL_REQUEST_PARAMS`: {"example_url_param": "example_param_value"}
+* `IBEAM_EXTERNAL_REQUEST_DATA`: {"example_post_data": "example_data_value"}
+* `IBEAM_EXTERNAL_REQUEST_HEADERS`: {"Content-Type": "application/json"}
 
 ## Custom 2FA Handler
 
@@ -67,7 +74,7 @@ IBeam will not make any assumptions about this class or the `get_two_fa_code` me
 Additionally, to provide more runtime logging information you can implement the `__str__` method which IBeam will use to log your custom 2FA handler before execution. 
 
  
-## TODO NAME
+## Risks
 
 The 2FA process is not using an officially supported automatic interface, therefore 2FA support is provided on basis of our best attempts to automatically perform the 2FA code acquisition and input. We provide no guarantee that the process will always complete or prevent account lock-outs due to unsuccessful attempts - although IBeam will attempt to minimise the probability of this happening.
 
@@ -81,9 +88,15 @@ By default IBeam will parse the 2FA code returned by the handlers and accept onl
 
 #### Maximum failed attempts
 
-As of writing this, IBKR performs a 24-hour lock-out on an account upon 10 consecutive unsuccessful login attempts. Any successful login resets this counter.
+As of writing this, IBKR performs a 24-hour lock-out on an account upon 10 consecutive unsuccessful login attempts. Any successful login is meant to reset this counter.
 
-To  
+To prevent this lock-out from happening, IBeam will count the amount of consecutive failed attempts and shut down if authentication fails too many times. The environment variable `IBEAM_MAX_FAILED_AUTH` defines the maximum number of failed authentication attempts that IBeam will allow. To disable this functionality, set this environment variable to a very large number.
 
+----
+### Next
+Consider contributing to IBeam. Have a look at the [Roadmap][roadmap] to get started.
 
-[inputs-directory]: https://github.com/Voyz/ibeam/wiki/Inputs-Directory
+[inputs-directory]: https://github.com/Voyz/ibeam/wiki/Inputs-And-Outputs#inputs-directory
+[inputs-and-outputs]: https://github.com/Voyz/ibeam/wiki/Inputs-And-Outputs
+[google-messages]: https://messages.google.com/
+[roadmap]: https://github.com/Voyz/ibeam#roadmap
