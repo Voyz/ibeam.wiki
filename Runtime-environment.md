@@ -16,6 +16,14 @@ print(f'IBEAM_PASSWORD={password}, IBEAM_KEY={key}')
 
 If any of the required credentials environment variables is not found, user will be prompted to enter them directly in the terminal.
 
+For example your credentials may be set as:
+
+```posh
+IBEAM_ACCOUNT=my_account_name
+IBEAM_PASSWORD=6562ni6b2ui23tg2brugb52iugb25
+IBEAM_KEY=1694jgd39sij443426
+```
+
 ### <a name="standalone-environment"></a>Standalone environment 
 
 When running standalone, IBeam requires the following to be present:
