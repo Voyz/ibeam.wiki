@@ -115,4 +115,4 @@ Learn about [Gateway Configuration][gateway-configuration]
 [inputs-directory]: https://github.com/Voyz/ibeam/wiki/Inputs-And-Outputs#inputs-directory
 [outputs-directory]: https://github.com/Voyz/ibeam/wiki/Inputs-And-Outputs#outputs-directory
 [inputs-and-outputs]: https://github.com/Voyz/ibeam/wiki/Inputs-And-Outputs
-[gateway-configuration]: https://github.com/Voyz/ibeam/wiki/IBeam-Configuration
+[gateway-configuration]: https://github.com/Voyz/ibeam/wiki/Gateway-Configuration
