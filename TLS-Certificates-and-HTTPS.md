@@ -172,7 +172,7 @@ You should now have `cacert.jks`, `cacert.p12` and `cacert.pem`. You will only n
     -config san.cnf
     ```
    
-   Your `san.cnf` can take multiple forms, yet to support SAN it requires the subjectAltName field. For your convinence, we prepared a template [san.cnf](support/san.cnf) file that you can use as a basis to specify your SANs.
+   Your `san.cnf` can take multiple forms, yet to support SAN it requires the subjectAltName field. For your convinence, we prepared a template [san.cnf][san-cnf] file that you can use as a basis to specify your SANs.
    
    For instance, if the server with IBeam is to be communicated with from two client machines, one with IP address of `10.148.0.0` and one with DNS of `my-client.machine.com`, your `san.cnf` should contain:
    
@@ -275,3 +275,4 @@ Consider contributing to IBeam. Have a look at the [Roadmap][roadmap] to get sta
 [urllib3]: https://urllib3.readthedocs.io/en/latest/
 [requests-ssl]: https://2.python-requests.org/en/master/user/advanced/#ssl-cert-verification
 [roadmap]: https://github.com/Voyz/ibeam#roadmap
+[san-cnf]: https://github.com/Voyz/ibeam/blob/master/support/san.cnf
