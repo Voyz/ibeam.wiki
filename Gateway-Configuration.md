@@ -13,7 +13,6 @@ proxyRemoteSsl: true
 proxyRemoteHost: "https://api.ibkr.com"
 listenPort: 5000
 listenSsl: true
-ccp: false
 svcEnvironment: "v1"
 sslCert: "vertx.jks"
 sslPwd: "mywebapi"
