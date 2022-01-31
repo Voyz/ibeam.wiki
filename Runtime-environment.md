@@ -18,10 +18,10 @@ If any of the required credentials environment variables is not found, user will
 
 For example your credentials may be set as:
 
-```posh
+```
 IBEAM_ACCOUNT=my_account_name
-IBEAM_PASSWORD=6562ni6b2ui23tg2brugb52iugb25
-IBEAM_KEY=1694jgd39sij443426
+IBEAM_PASSWORD=gAAAAABh96EWoJqeRDznN_Lwhojs6CYK5PNH-_U6zMLH1Mz0GS_0Ybn55szSAMfV-86Z-I_GcUR-4BnkR1Ku-xctvTx_0Axu04OUEg65P9h8FbdBOl7cwSNVgbw21htjaleIzUnol92I
+IBEAM_KEY=O8yhCTp0WekfQ90Hn4hepnQjrPfiuhXRBMkGuJeumDQ=
 ```
 
 ### <a name="standalone-environment"></a>Standalone environment 
