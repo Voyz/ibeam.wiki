@@ -13,7 +13,7 @@ By default, the Gateway will auto-generate its own TLS certificate. This means t
 
 cURL accepts `--insecure` or `-k` flags that can be used to ignore verifying certificates. See [cURL documentation][curl-k] for more.
 ```posh
-curl -X GET "https://localhost:5000/v1/api/one/user" -k
+curl -X GET "https://localhost:5000/v1/api/portfolio/accounts" -k
 ```
 
 ### Python urllib3
@@ -22,13 +22,13 @@ Python [urllib3][urllib3] library allows you to specify an empty SSL context, wh
 
 ```python
 empty_context = ssl.SSLContext()
-urllib.request.urlopen("https://localhost:5000/v1/api/one/user", context=empty_context)
+urllib.request.urlopen("https://localhost:5000/v1/api/portfolio/accounts", context=empty_context)
 ```
 
 ### Python requests
 Python [requests][requests-ssl] library allows you to set the `verify` parameter to `False` when making requests, which effectively will ignore verifying the certificates.  
 ```python
-requests.get("https://localhost:5000/v1/api/one/user", verify=False)
+requests.get("https://localhost:5000/v1/api/portfolio/accounts", verify=False)
 ```
 
 # <a name="proprietary-tls"></a>Proprietary TLS Certificates
@@ -236,7 +236,7 @@ Once IBeam started the Gateway successfully using the the certificates and `conf
 
 cURL accepts `--cacert` flag that can be used to pass the certificate. See [cURL documentation][curl-ssl] for more.
 ```posh
-curl -X GET "https://localhost:5000/v1/api/one/user" --cacert cacert.pem
+curl -X GET "https://localhost:5000/v1/api/portfolio/accounts" --cacert cacert.pem
 ```
 
 #### Python urllib3
@@ -248,13 +248,13 @@ context = ssl.create_default_context()
 context.verify_mode = ssl.CERT_REQUIRED
 context.check_hostname = True
 context.load_verify_locations('cacert.pem')
-urllib.request.urlopen("https://localhost:5000/v1/api/one/user", context=context)
+urllib.request.urlopen("https://localhost:5000/v1/api/portfolio/accounts", context=context)
 ```
 
 #### Python requests
 Python [requests][requests-ssl] library allows you to set the `verify` parameter to specify the location of your certificate.  
 ```python
-requests.get("https://localhost:5000/v1/api/one/user", verify='cacert.pem')
+requests.get("https://localhost:5000/v1/api/portfolio/accounts", verify='cacert.pem')
 ```
 
 ----
