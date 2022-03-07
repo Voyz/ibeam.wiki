@@ -108,6 +108,20 @@ Additionally, you can set `IBEAM_ERROR_SCREENSHOTS` to `True` in order for IBeam
 
 Once the Gateway is started and authenticated, IBeam will begin the maintenance, during which it will repeatedly check the health and authentication status of the Gateway and take appropriate actions if needed. The interval for this maintenance is set by `IBEAM_MAINTENANCE_INTERVAL` variable.
 
+#### Changing Port
+
+Before you start make sure you're familiar with providing a custom `conf.yaml` file through [Inputs Directory][inputs-directory].
+
+1. Modify `listenPort` value in `conf.yaml`, eg: `listenPort: 8000`
+1. Provide environment variable `IBEAM_GATEWAY_BASE_URL` with a URL modified to the port we want to set, eg: `IBEAM_GATEWAY_BASE_URL=https://localhost:8000`
+1. Run IBeam, mapping the new port, eg. `docker run -p 8000:8000`
+
+Then confirm that IBeam and Gateway are configured for the new port by running:
+
+```posh
+curl -X GET "https://localhost:8000/v1/api/one/user" -k
+```
+
 ----
 #### Next
 Learn about [Gateway Configuration][gateway-configuration]
