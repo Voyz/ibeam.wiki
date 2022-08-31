@@ -28,6 +28,7 @@ This Wiki is the official documentation of IBeam.
   * [Gateway Configuration][gateway-configuration]
   * [TLS Certificates and HTTPS][tls-and-https]
   * [Two Factor Authentication][two-fa]
+  * [Advanced Secrets][advanced-secrets]
 * More
   * [Troubleshooting][troubleshooting]
 
@@ -46,6 +47,7 @@ Learn about [Installation and Startup][installation-and-startup].
 [inputs-and-outputs]: https://github.com/Voyz/ibeam/wiki/Inputs-And-Outputs
 [tls-and-https]: https://github.com/Voyz/ibeam/wiki/TLS-Certificates-and-HTTPS
 [two-fa]: https://github.com/Voyz/ibeam/wiki/Two-Factor-Authentication
+[advanced-secrets]: https://github.com/Voyz/ibeam/wiki/Advanced-Secrets
 [troubleshooting]: https://github.com/Voyz/ibeam/wiki/Troubleshooting
 
 [gateway]: https://interactivebrokers.github.io/cpwebapi/
