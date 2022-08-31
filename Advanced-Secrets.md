@@ -1,42 +1,4 @@
-#### Docker Image with environment variable secrets
-```posh
-docker run --env IBEAM_ACCOUNT=your_account123 --env IBEAM_PASSWORD=your_password123 -p 5000:5000 voyz/ibeam
-```
-
-#### docker-compose:
-
-Create a `docker-compose.yml` file with the following contents:
-
-```yaml
-version: "2.1"
-
-services:
-  ibeam:
-    image: voyz/ibeam
-    container_name: ibeam
-    env_file:
-      - env.list
-    ports:
-      - 5000:5000
-      - 5001:5001
-    network_mode: bridge # Required due to clientportal.gw IP whitelist
-    restart: 'no' # Prevents IBEAM_MAX_FAILED_AUTH from being exceeded
-```
-
-Create an `env.list` file in the same directory with the following contents:
-
-```posh
-IBEAM_ACCOUNT=your_account123
-IBEAM_PASSWORD=your_password123
-```
-
-Run the following command:
-
-```posh
-docker-compose up -d
-```
-
-#### Docker Swarm with Docker Secrets
+### Docker Swarm with Docker Secrets
 
 This section discusses running an instance of IBeam inside a locked Docker Swarm, and using the Docker Swarm facilities for managing secrets.
 Please refer to the following articles for in-depth details on Docker Swarm, locking the swarm, and using Docker secrets.
@@ -126,7 +88,7 @@ Once IBeam has started, verify the Gateway is running by sending a request with 
 curl -X GET "https://localhost:5000/v1/api/one/user" -k
 ```
 
-##### Docker Stack
+#### Docker Stack
 
 You can also manage deployment of the IBeam service into Docker Swarm by using a [docker stack](https://docs.docker.com/engine/swarm/stack-deploy/) managed through a `docker-compose.yml` file.
 Below is an example of a `docker-compose.yml` file specifying the same directives that we used when deploying the Docker service manually.
