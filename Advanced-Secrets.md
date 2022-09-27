@@ -201,3 +201,7 @@ Once IBeam has started, verify the Gateway is running by sending a request with 
 ```posh
 curl -X GET "https://localhost:5000/v1/api/one/user" -k
 ```
+
+
+[inputs-and-outputs]: https://github.com/Voyz/ibeam/wiki/Inputs-And-Outputs
+[gateway-configuration]: https://github.com/Voyz/ibeam/wiki/Gateway-Configuration
