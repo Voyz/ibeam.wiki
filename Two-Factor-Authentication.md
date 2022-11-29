@@ -181,16 +181,9 @@ def get_latest_authentication_code():
 
 ## Disabling 2FA
 
-It is unclear whether Interactive Brokers officially support disabling 2FA. In spite of that, some users were successful in disabling 2FA on their accounts. Please note that disabling 2FA comes with obvious risks, exposing your account to unwanted access. This section lists these potential methods:
+IBKR told one of our users that disabling 2FA is not supported at this time: 
 
-By [@JackD111](https://github.com/JackD111)
-
-https://github.com/Voyz/ibeam/issues/40#issuecomment-968719424
-
-You can create a new user linked to your main account. I believe it's restricted to only one user that runs alongside with the primary account holder. On that user you make sure to not activate 2FA because once it's enabled you can't turn it off. I'm using that second user in ibeam. This is also very nice because you can log in anytime in TWS or the client portal with your main user without taking away the session of the user logged into ibeam. My main user has 2FA enabled but the 2nd user has not 2FA enabled. Technically a security risk but it's the only way to properly run ibeam without any user interaction or google auth shananigans. What might make it secure but I haven't tried yet , is restricting the user to only be allowed to login from specific IPs which would than be my cloud machine running ibeam. That might be something worth investigating but I haven't bothered yet.
-
-Read this article for more info about having a second user added to your account:
-https://ibkr.info/article/1004
+_"We would like to inform you that for security reasons it is not possible to disable the 2 factor authentication as without 2 factor authentication your account is prone to malicious attacks and activities. Hence you will not be able to permanently disable the 2 factor authentication for your secondary user as well."_
 
 ----
 ### Next
