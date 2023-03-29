@@ -22,6 +22,11 @@ This should only appear if you use your own TLS certificates. It means your cert
 
 See the optional SAN specification in Step 1 of either [Keytool][using-keytool] or [OpenSSL][using-openssl] certificate generation.
 
+## Invalid username password combination
+
+There are some indications that the IP location from which you are attempting to log in may define whether this error could appear. Some users have observed that using a VPN can help with this issue.
+
+See https://github.com/Voyz/ibeam/issues/100 for more.
 
 [gateway-configuration]: https://github.com/Voyz/ibeam/wiki/Gateway-Configuration
 [using-keytool]: https://github.com/Voyz/ibeam/wiki/TLS-Certificates-and-HTTPS#using-keytool
