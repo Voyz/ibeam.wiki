@@ -20,10 +20,20 @@ IBeam comes with two built-in 2FA handlers:
 #### Google Messages Handler
 
 1. Set `IBEAM_TWO_FA_HANDLER` to `GOOGLE_MSG`.
-1. Open [Google Messages][google-messages] app and tap settings (⋮) menu at the top right.
+1. Set `IBEAM_TWO_FA_SELECT_TARGET` to `One Time Passcode`
+1. Open [Google Messages][google-messages] app on your phone and tap settings (⋮) menu at the top right.
 1. Tap "Messages for web" and then "QR code scanner"
-1. Run IBeam and you will be presented with a URL to a QR code.
-1. Open the URL in a browser and scan the resulting QR code with your phone.
+1. Run IBeam and you will be presented with a URL to a QR code. You’ll need to observe the IBeam logs and authenticate using the QR. IBeam will present this in the following format:
+
+    ```
+    Web messages is not authenticated. Open this URL to pair web messages with your android phone:
+    http://api.qrserver.com/v1/create-qr-code/?color=000000&bgcolor=FFFFFF&qzone=1&margin=0&size=400x400&ecc=L&data=https%3A//support.google.com/messages/%3Fp%3Dweb_computer%23%3Fc%3DCj0AqX3tUQSryndVWbP6rfpNx26g0EvyR0fHTrw/MsDjcU0ORObLOBE22gJE1lxMBuHzJdhRG21voGwPwZaXEiD6Kd8NMqpjXmGHVOOrhGWc5rM7AosbrbF5jGJCyYizeBog%2B8zUHGyh%2BHOW%2BBsAf8CGrY3tC2xacO9b0O2x58LfVLA%3D
+   ```
+
+1. Copy this URL, open it in a browser and authenticate using Google Messages by scanning the resulting QR code with your phone.
+
+
+###### How it works?
 
 Google Messages can be used to receive the 2FA SMS code. 
 
