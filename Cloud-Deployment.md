@@ -338,3 +338,11 @@ Next steps:
 EOF
 
 ```
+
+----
+#### Next
+Learn about [Inputs And Outputs][inputs-and-outputs] and [IBeam Configuration][ibeam-configuration]
+
+
+[ibeam-configuration]: https://github.com/Voyz/ibeam/wiki/IBeam-Configuration
+[inputs-and-outputs]: https://github.com/Voyz/ibeam/wiki/Inputs-And-Outputs
