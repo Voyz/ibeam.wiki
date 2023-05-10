@@ -107,6 +107,9 @@ To prevent this lock-out from happening, IBeam will count the amount of consecut
 While IBeam currently doesn't have any method of automating the 2FA out of the box, a number of suggestions were made by our users. This section lists these potential solutions:
 
 ### Twilio
+
+#### Twilio - method 1 
+
 By [@jembl](https://github.com/jembl)
 
 https://github.com/Voyz/ibeam/issues/8#issuecomment-763353923
@@ -187,6 +190,97 @@ def get_latest_authentication_code():
     _LOGGER.info("done downloading the code from blob ")
     _LOGGER.info(str(code))
     return code
+```
+
+#### Twilio - method 2 
+
+By [@kashyappatel7](https://github.com/kashyappatel7)
+
+https://github.com/Voyz/ibeam/issues/8#issuecomment-1542568655
+
+I wanted to show some Node.js code for implementing the EXTERNAL_REQUEST without needing a external database/datastore:
+
+Basically, you setup a Twilio account and get a phone number and then setup a SMS webhook to https://your-site.com/sms/incoming. Then paste in the following code to your Node.js express web server:
+
+```node
+let smsToken;
+
+router.get('/sms/code', async (req, res) => {    
+    try {
+        if(req.query.token != 'ANY_STRING_VALUE_FOR_SECURITY') {
+            console.log('Invalid token specified in query param.');
+            res.send({});
+            return;
+        } else {
+
+            console.log('request to /sms/code');
+
+            smsToken = undefined;
+            
+            let waitCountMax = 120; // seconds
+            let waitCount = 0;
+            while(waitCount < waitCountMax) {
+                waitCount++;
+                if(!smsToken) {
+                    await new Promise(done => setTimeout(done, 1000));
+                } else {
+                    break;
+                }
+            }
+
+            if(smsToken) {
+                console.log(`Responding with verificationCode: ${smsToken.verificationCode} obtained at ${smsToken.dateTime}`);
+                res.send(smsToken.verificationCode);
+                smsToken = undefined;
+            } else {
+                console.log('No SMS token received.');
+                res.send({});
+            }
+        }        
+    } catch(e) {
+        console.error(e);
+        res.send({});
+    }    
+});
+
+router.post('/sms/incoming', async (req, res) => {    
+    try {
+        // "Your requested authentication code: 289026"
+        let parts = req.body.Body.split(':');
+
+        if(parts.length == 2) {
+            let codePart = parts[1].trim();
+            if(parts[0] == 'Your requested authentication code' && codePart.length == 6) {
+                console.log(`Parsed Verification Code: ${codePart}`);
+                
+                
+                smsToken = { 
+                    verificationCode: codePart, 
+                    dateTime: (new Date()).toISOString()
+                };
+                
+            } else {
+                console.log('Invalid verification code.');
+                console.log(JSON.stringify(req.body));
+            }
+        } else {
+            console.log('Non-verification code SMS detected.');
+            console.log(JSON.stringify(req.body));
+        }
+    } catch(e) {
+        console.error(e);
+    } finally {
+        res.writeHead(200, { 'Content-Type': 'text/xml' });
+        res.end('<Response />');
+    }    
+});
+
+```
+
+Next, start your docker container using something like:
+
+```posh
+docker run --env IBEAM_ACCOUNT=YOUR_PAPER_OR_LIVE_ACCOUNT_ID --env IBEAM_PASSWORD=YOUR_PWD --env IBEAM_TWO_FA_HANDLER=EXTERNAL_REQUEST --env IBEAM_EXTERNAL_REQUEST_URL=https://your-site.com/sms/code --env IBEAM_EXTERNAL_REQUEST_PARAMS={\"token\":\"ANY_STRING_VALUE_FOR_SECURITY\"} --env IBEAM_LOG_LEVEL=DEBUG --env IBEAM_PAGE_LOAD_TIMEOUT=500 -p 5000:5000 voyz/ibeam
 ```
 
 ## Disabling 2FA
