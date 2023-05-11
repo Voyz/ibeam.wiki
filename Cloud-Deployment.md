@@ -135,6 +135,24 @@ Then, wait for a few minutes and call the following to verify the successful con
 curl -X GET "https://localhost:5000/v1/api/tickle" -k
 ```
 
+## Update IBeam version tag
+
+Stop IBeam:
+
+```docker stop ibeam```
+
+Call the starter script with the new version:
+
+```. starter.sh -t [NEW_VERSION_TAG_HERE]```
+
+Insert the tag version, eg `-t 0.5.0`
+
+After being pulled and started, verify the new IBeam is running by calling:
+
+```docker ps```
+
+Look at IBeam logs and verify it is authenticated.
+
 ## Virtual Display
 
 Optionally, you may create a virtual display that should allow you to remotely connect to the server using a RDP protocol.
