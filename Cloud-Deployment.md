@@ -54,15 +54,15 @@ Double check the configuration files:
 
 Make sure you’ve completed the IBeam setup above and that all files are present in the `/root/ibeam_files` directory.
 
-### Using startup.sh
-The `setup.sh` script should create a `startup.sh` wrapper script which facilitates starting IBeam correctly configured.
+### Using starter.sh
+The `setup.sh` script should create a `starter.sh` wrapper script which facilitates starting IBeam correctly configured.
 
 To run it call (note the dot at the start):
 ```posh
 . starter.sh
 ```
 
-`startup.sh` accepts a number of arguments (defaults in parenthesis):
+`starter.sh` accepts a number of arguments (defaults in parenthesis):
 
 * `-e –env` (env.list): environment variables file
 * `-t –tag` (latest): IBeam image tag to be used
