@@ -202,6 +202,42 @@ Once IBeam has started, verify the Gateway is running by sending a request with 
 curl -X GET "https://localhost:5000/v1/api/one/user" -k
 ```
 
+## GCP Secret Manager
+
+If you're deploying IBeam on Google Cloud Platform, you can securely use the Service Account's credentials to access [GCP Secret Manager][secret-manager-docs].
+
+This is possible since all types of GCP deployment (currently: Compute Engine, Kubernetes, Cloud Run and Cloud Functions) are running within a context that has a Service Account available. IBeam can query Google's metadata server when running on GCP for the Service Account's access token, and use that to read secrets from the Secret Manager.
+
+This decouples the IBKR credentials from the IBeam deployment and as such is the more secure way of deploying IBeam, when compared to using environment variables.
+
+### Guide
+
+1. Enable [GCP Secret Manager][secret-manager-docs] and add your IBKR credentials as secrets, eg. IBEAM_ACCOUNT, IBEAM_PASSWORD:
+
+    ![image](https://github.com/Voyz/ibeam/assets/15874847/fa885be8-4213-498a-bbdc-db10fed103d9)
+
+    You'll later need to use the of your secrets as IBeam environment variables.
+
+1. Ensure the Service Account used to deploy IBeam has the following credentials:
+    1. [Secret Manager Secret Accessor][service-account-secret-manager]
+        * resourcemanager.projects.get
+        * resourcemanager.projects.list
+        * secretmanager.versions.access
+
+1. Make sure you have available:
+    1. [YOUR GCP PROJECT NAME]: the name of your GCP project
+    1. [YOUR IBEAM ACCOUNT SECRET NAME]: secret containing your IBKR account name
+    1. [YOUR IBEAM PASSWORD SECRET NAME]: secret containing your IBKR password
+    1. (optionally) [YOUR IBEAM KEY SECRET NAME]: secret containing your IBKR password key
+
+1. When deploying IBeam, specify the following environment variables:
+    1. `IBEAM_SECRETS_SOURCE=gcp_secrets_manager`
+    1. `IBEAM_GCP_SECRETS_URL=https://secretmanager.googleapis.com/v1/projects/[YOUR GCP PROJECT NAME]/secrets`
+    1. `IBEAM_ACCOUNT=[YOUR IBEAM ACCOUNT SECRET NAME]/versions/1`
+    1. `IBEAM_PASSWORD=[YOUR IBEAM PASSWORD SECRET NAME]/versions/1`
+    1. (optionally) `IBEAM_KEY=[YOUR IBEAM KEY SECRET NAME]/versions/1`
 
 [inputs-and-outputs]: https://github.com/Voyz/ibeam/wiki/Inputs-And-Outputs
 [gateway-configuration]: https://github.com/Voyz/ibeam/wiki/Gateway-Configuration
+[secret-manager-docs]: https://cloud.google.com/secret-manager/docs
+[service-account-secret-manager]: https://cloud.google.com/secret-manager/docs/access-control
