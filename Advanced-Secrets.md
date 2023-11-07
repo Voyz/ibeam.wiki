@@ -216,7 +216,7 @@ This decouples the IBKR credentials from the IBeam deployment and as such is the
 
     ![image](https://github.com/Voyz/ibeam/assets/15874847/fa885be8-4213-498a-bbdc-db10fed103d9)
 
-    You'll later need to use the of your secrets as IBeam environment variables.
+    You'll later need to use the name of your secrets as IBeam environment variables.
 
 1. Ensure the Service Account used to deploy IBeam has the following credentials:
     1. [Secret Manager Secret Accessor][service-account-secret-manager]
@@ -236,6 +236,8 @@ This decouples the IBKR credentials from the IBeam deployment and as such is the
     1. `IBEAM_ACCOUNT=[YOUR IBEAM ACCOUNT SECRET NAME]/versions/1`
     1. `IBEAM_PASSWORD=[YOUR IBEAM PASSWORD SECRET NAME]/versions/1`
     1. (optionally) `IBEAM_KEY=[YOUR IBEAM KEY SECRET NAME]/versions/1`
+
+This should set your IBeam instance with an ability to read the IBKR credentials from the GCP Secret Manager.
 
 [inputs-and-outputs]: https://github.com/Voyz/ibeam/wiki/Inputs-And-Outputs
 [gateway-configuration]: https://github.com/Voyz/ibeam/wiki/Gateway-Configuration
