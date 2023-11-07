@@ -25,7 +25,7 @@ IBeam will use the directory specified as `IBEAM_OUTPUTS_DIR` to output informat
 #### Next
 Learn about [IBeam Configuration][ibeam-configuration] and [Gateway Configuration][gateway-configuration]
 
-[ibeam-configuration]: https://github.com/Voyz/ibeam/wiki/Gateway-Configuration
+[ibeam-configuration]: https://github.com/Voyz/ibeam/wiki/IBeam-Configuration
 [gateway-configuration]: https://github.com/Voyz/ibeam/wiki/Gateway-Configuration
 [proprietary-tls-certificate]: https://github.com/Voyz/ibeam/wiki/TLS-Certificates-and-HTTPS#proprietary-tls-certificates
 [docker-volumes]: https://docs.docker.com/storage/volumes/
