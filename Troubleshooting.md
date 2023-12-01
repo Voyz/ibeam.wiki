@@ -1,3 +1,6 @@
+## Contacting IBKR support
+
+When contacting IBKR support make sure your ticket doesn't include any executable code, such as `curl` commands. These seem to be silently flagged as dangerous by their website client and will not be submitted.
 
 ## Access Denied.
 
