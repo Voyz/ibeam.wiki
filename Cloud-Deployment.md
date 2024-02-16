@@ -7,33 +7,31 @@ _Note: some users got in touch with me to help them get IBeam deployed on the cl
 
 # Digital Ocean
 
-_This guide was contributed by [@kls06541](https://github.com/kls06541) 👏_
+## Server Creation
 
-## Create a server
+Initiate a DigitalOcean droplet employing the specifications below.
 
-Create a new DigitalOcean droplet with the following settings.
-
-1. Region: New York (or change to whichever you find most suitable)
+1. Region: New York (alternatively, select the most appropriate region for your needs)
 1. Choose an Image -> Marketplace: Docker
 1. Droplet Type: Basic
-1. CPU Options: Regular, 2GB RAM (other things shouldn’t matter)
-1. Choose Authentication Method: Password (I tried working with SSH keys, but couldn’t get these to work properly. The setup with ‘root’ is straightforward enough).
-1. Hostname: Type in a meaningful host name, for example ‘ibeam01’
+1. CPU Options: Regular, 2GB RAM (additional specifications are of less importance)
+1. Choose Authentication Method: Password (Attempts to use SSH keys were unsuccessful. Password setup using 'root' is sufficiently straightforward).
+1. Hostname: Enter a descriptive name, such as 'ibeam01'
 
-_Note: Setting up a server with 'root' permissions is not considered a safe practice. This document should serve as a basic quickstart guide, and it is encouraged each user looks into minimising security risks._
+_Note: Employing 'root' access for server setup is generally not advisable. This guideline is intended as a preliminary setup reference, aiming to prompt users towards enhancing security measures._
 
-## Set up the server
-SSH into the server. 
+## Server Configuration
+Access the server using SSH.
 
-If you succeed with private SSH keys then great, otherwise go with ‘Access Console -> Launch Droplet Console’. 
+If private SSH keys were successful, proceed accordingly; if not, utilize 'Access Console -> Launch Droplet Console'.
 
-Run following as root on the server:
+Execute the following commands as root:
 1. `nano setup.sh`
-1. Copy-paste the contents of `setup.sh` found in the Appendix A at the bottom of this document.
-1. You save the file by pressing CTRL+X, then typing ‘Y’ and hitting ENTER.
+1. Insert the `setup.sh` script content from Appendix A at the end of this document.
+1. To save, press CTRL+X, confirm with ‘Y’, and press ENTER.
 1. `. setup.sh [YOUR IBKR ACCOUNT NAME] [YOUR IBKR ACCOUNT PASSWORD]`
 
-You should now have the following directory structure:
+This will result in the directory structure as follows:
 
 ```
 root
@@ -45,189 +43,181 @@ root
 ```
 
 
-Double check the configuration files:
-1. `/root/ibeam_files/env.list` -  Check with the current version of IBeam which variables may need to be set. Check that your credentials are correct.
-1. `/root/ibeam_files/inputs_directory/conf.yaml` - Ensure that the IPs listed in the 'allow' are corresponding with the IPs from which you’ll be making requests from.
+Review the configuration files thoroughly:
+1. `/root/ibeam_files/env.list` - Validate against the current IBeam version for necessary variable settings. Ensure your credentials are accurately entered.
+1. `/root/ibeam_files/inputs_directory/conf.yaml` - Verify the IPs under 'allow' match those you will be requesting from.
 
 
-## Start IBeam
+## IBeam Initiation
 
-Make sure you’ve completed the IBeam setup above and that all files are present in the `/root/ibeam_files` directory.
+Ensure the preceding IBeam configuration is complete and all files are located in `/root/ibeam_files`.
 
-### Using starter.sh
-The `setup.sh` script should create a `starter.sh` wrapper script which facilitates starting IBeam correctly configured.
+### Utilising starter.sh
+The `setup.sh` script generates a `starter.sh` script, simplifying the IBeam start process with correct configuration.
 
-To run it call (note the dot at the start):
+Execute it as follows (observe the leading dot):
 ```posh
 . starter.sh
 ```
 
-`starter.sh` accepts a number of arguments (defaults in parenthesis):
+`starter.sh` supports several parameters (with default values indicated):
 
-* `-e –env` (env.list): environment variables file
-* `-t –tag` (latest): IBeam image tag to be used
-* `-i –ibeam_files` (/root/ibeam_files): directory of IBeam files
-* `-n –name` (ibeam): name of the IBeam container
+* `-e –env` (env.list): file containing environment variables
+* `-t –tag` (latest): IBeam image version to use
+* `-i –ibeam_files` (/root/ibeam_files): IBeam file directory
+* `-n –name` (ibeam): IBeam container identifier
 
-For example:
+For instance:
 
 ```posh
 . starter.sh -t 0.4.4 -e env_secondary.list
 ```
 
-Will start IBeam with tag ‘0.4.4’ using ‘env_secondary.list’ environment file.
+This command launches IBeam with the ‘0.4.4’ tag and uses the ‘env_secondary.list’ for environmental settings.
 
-### Manually
-Alternatively, you can start IBeam directly using the following Docker command:
+### Manual Launch
+Alternatively, IBeam can be directly initiated with the following Docker command:
 
 ```posh
 docker run -d --env-file /root/ibeam_files/env.list --name ibeam -p 5000:5000 -v /root/ibeam_files/inputs_directory/:/srv/inputs -v /root/ibeam_files/outputs:/srv/outputs:rw voyz/ibeam:latest
 ```
 
-
-### Logs
-To observe the logs of IBeam, open a new Terminal and call:
+### Log Monitoring
+To view IBeam logs, open a new Terminal and execute:
 
 ```posh
 docker logs -f ibeam
 ```
 
-## Verify connection
+## Connection Verification
 
-To verify whether the IBeam login worked, run:
+To confirm IBeam login success, execute:
 
 ```posh
 curl -X GET "https://localhost:5000/v1/api/tickle" -k
 ```
 
-In the output of that command, you should see a value that says `authenticated:true` - if you can see that, it's all good. If it's `false` or you cannot see `authenticated`, or the command fails, then you're not logged in and something failed.
+The output should display `authenticated:true` to indicate success. If it shows `false`, or if authentication status is missing, or the command fails, login was not successful.
 
 
-## Restart IBeam 
+## IBeam and Server Restart Procedures
 
-To restart IBeam (not the server) run:
+To restart IBeam (excluding the server), perform:
 
 ```posh
 docker stop ibeam
 docker start ibeam
 ```
 
-## Restart Server
-
-To restart the DigitalOcean server, run:
+To reboot the DigitalOcean server, use:
 
 ```posh
 reboot
 ```
 
 
-### Verify IBeam is started by running:
+
+
+
+### Confirming IBeam Launch:
 
 ```posh
 docker ps
 ```
 
-You should see ‘Up X minutes’ in the STATUS column
+Check for ‘Up X minutes’ in the STATUS column.
 
-Then, wait for a few minutes and call the following to verify the successful connection:
+Wait a few moments and re-execute the connection verification step to ensure a successful connection.
 
 ```posh
 curl -X GET "https://localhost:5000/v1/api/tickle" -k
 ```
 
-## Update IBeam version tag
 
-Stop IBeam:
+## Updating IBeam Version
+
+Halt IBeam:
 
 ```docker stop ibeam```
-
-Call the starter script with the new version:
-
+   
+Execute the starter script specifying the new version tag:
 ```. starter.sh -t [NEW_VERSION_TAG_HERE]```
+   
+   
+For example, to update to version `-t 0.5.0`.
 
-Insert the tag version, eg `-t 0.5.0`
+Following the update and restart, confirm IBeam's operation with:
 
-After being pulled and started, verify the new IBeam is running by calling:
+   ```docker ps```
+   
+Examine IBeam's logs to ensure it has successfully authenticated.
 
-```docker ps```
+## Virtual Display Configuration
 
-Look at IBeam logs and verify it is authenticated.
+For the option of remote server access via RDP, perform the following steps:
 
-## Virtual Display
-
-Optionally, you may create a virtual display that should allow you to remotely connect to the server using a RDP protocol.
-
-To do so, run:
-
-1. `sudo apt-get update`
-1. `sudo apt-get install -y xrdp`
-1. `sudo ufw allow 3389/tcp`
-1. `sudo apt-get install -y xfce4`
-1. `echo xfce4-session > ~/.xsession`
-1. `sudo systemctl enable xrdp`
-1. `sudo systemctl start xrdp`
-
-
-Now you should be able to use Remote Desktop Connection, providing the IP address of the new server and root credentials.
-
-
-### Gnome system monitor
-
-Gnome system monitor can help with monitoring system resources:
-
-```posh
-sudo apt-get install gnome-system-monitor
-```
-
-It may be a good idea to keep the system monitor open on the server and make sure it doesn’t run out of memory.
+1. Update package lists:
+   ```sudo apt-get update```
+2. Install xrdp:
+   ```sudo apt-get install -y xrdp```
+3. Allow RDP traffic through the firewall:
+   ```sudo ufw allow 3389/tcp```
+4. Install XFCE4 desktop environment:
+   ```sudo apt-get install -y xfce4```
+5. Configure XFCE4 as the default session for xrdp:
+   ```echo xfce4-session > ~/.xsession```
+6. Enable and start xrdp service:
+   ```sudo systemctl enable xrdp```
+   ```sudo systemctl start xrdp```
 
 
-### Web browser
+You can now connect remotely using the server's IP address and root credentials via Remote Desktop Connection.
 
-Additionally install a web browser if needed, such as Firefox:
 
-```posh
-sudo apt install firefox
-```
 
+### System Resource Monitoring with Gnome System Monitor
+
+- Install Gnome System Monitor for resource tracking:
+  ```sudo apt-get install gnome-system-monitor```
+- It's advisable to keep the system monitor active to prevent memory overuse.
+
+
+
+
+### Web Browser Installation
+
+- For internet access, install a browser like Firefox:
+  ```sudo apt install firefox```
 
 # Appendix A
 `setup.sh`:
 ```
 #!/bin/bash
 
+# Ensure exactly two arguments are provided
 if [[ $# -ne 2 ]]; then
-  echo "Usage: $0 <IBKR account name> <IBKR account password>"
+  echo "Proper usage: $0 <IBKR account name> <IBKR account password>"
   exit 1
 fi
 
-echo Setup starting
+echo "Beginning setup..."
 
-
-
-# create IBeam configuration directories
-
-echo Creating IBeam configuration directories
-mkdir /root/ibeam_files
-mkdir /root/ibeam_files/outputs
+# Establish IBeam configuration directories
+echo "Constructing IBeam configuration directories..."
+mkdir -p /root/ibeam_files/outputs
 chmod 777 /root/ibeam_files/outputs
 mkdir /root/ibeam_files/inputs_directory
 
-
-# create environment variable files
-
-echo Creating environment vars file at /root/ibeam_files/env.list
-cat <<EOF >  /root/ibeam_files/env.list
+# Generate environment variable file
+echo "Generating environment variables file at /root/ibeam_files/env.list..."
+cat <<EOF > /root/ibeam_files/env.list
 IBEAM_ACCOUNT=$1
 IBEAM_PASSWORD=$2
 IBEAM_OUTPUTS_DIR=/srv/outputs
 EOF
 
-
-
-# create conf.yaml
-
-echo Creating Gateway configuration file at /root/ibeam_files/inputs_directory/conf.yaml
+# Generate conf.yaml for IBeam Gateway configuration
+echo "Generating Gateway config file at /root/ibeam_files/inputs_directory/conf.yaml..."
 cat <<EOF > /root/ibeam_files/inputs_directory/conf.yaml
 ip2loc: "US"
 proxyRemoteSsl: true
@@ -264,11 +254,8 @@ ips:
     - 212.90.324.10
 EOF
 
-
-
-# add IBeam autostart service
-
-echo Creating autostart service file at /etc/systemd/system/ibeam_autostart.service 
+# Set up IBeam autostart service
+echo "Setting up autostart service at /etc/systemd/system/ibeam_autostart.service..."
 cat <<EOF > /etc/systemd/system/ibeam_autostart.service
 [Unit]
 Description=IBeam container
@@ -286,19 +273,18 @@ EOF
 
 sudo systemctl enable ibeam_autostart.service
 
-
-
-# Create the starter file
-
-echo Creating IBeam starter file at starter.sh
+# Create starter script
+echo "Creating IBeam starter script at starter.sh..."
 cat <<EOF > starter.sh
 #!/bin/bash
 
+# Default script parameters
 ENV="env.list"
 TAG="latest"
 IBEAM_FILES="/root/ibeam_files"
-NAME="ibeam"
+CONTAINER_NAME="ibeam"
 
+# Parse command-line arguments
 while [[ \$# -gt 0 ]]; do
   key="\$1"
   case \$key in
@@ -318,30 +304,30 @@ while [[ \$# -gt 0 ]]; do
       shift # past value
       ;;
     -n|--name)
-      NAME="\$2"
+      CONTAINER_NAME="\$2"
       shift # past argument
       shift # past value
       ;;
     *)
-      # unknown option
-      echo "Unknown option: \$1"
+      echo "Unrecognized option: \$1"
+      shift # past argument
       ;;
   esac
 done
 
-echo "IBeam environment file: $ENV"
-echo "IBeam tag: $TAG"
-echo "IBeam container name: $NAME"
-echo "IBeam files directory: $IBEAM_FILES"
+echo "Environment variables file: \$ENV"
+echo "IBeam Docker image tag: \$TAG"
+echo "Container name: \$CONTAINER_NAME"
+echo "Directory for IBeam files: \$IBEAM_FILES"
 
-echo "Attempting to remove existing ibeam container"
+echo "Removing any existing IBeam container..."
 docker rm -f ibeam
 
-echo "Starting IBeam..."
-
-docker run -d --env-file "\$IBEAM_FILES/\$ENV" --name "\$NAME" -p 5000:5000 -v "\$IBEAM_FILES/inputs_directory/:/srv/inputs" -v "\$IBEAM_FILES/outputs:/srv/outputs:rw" voyz/ibeam:\$TAG
+echo "Launching IBeam..."
+docker run -d --env-file "\$IBEAM_FILES/\$ENV" --name "\$CONTAINER_NAME" -p 5000:5000 -v "\$IBEAM_FILES/inputs_directory/:/srv/inputs" -v "\$IBEAM_FILES/outputs:/srv/outputs:rw" voyz/ibeam:\$TAG
 EOF
 
+# Fetch and display server's IP address
 MY_IP=$(ip -o route get to 8.8.8.8 | sed -n 's/.*src \([0-9.]\+\).*/\1/p')
 cat << EOF
 
@@ -354,7 +340,6 @@ Next steps:
 2. Verify the configuration files in '/root/ibeam_files' directory
 3. Start IBeam using the 'starter.sh' file
 EOF
-
 ```
 
 ----
