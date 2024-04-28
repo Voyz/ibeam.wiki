@@ -60,6 +60,16 @@ Best we can do is to:
 1. [Speak to IBKR about this][support] as much as possible and hope one day they'll help. Every support ticket counts, so let them know if you haven't, but especially if you're a whale, or an institution, or have some connections: please try pulling some ropes to get more attention to this.
 2. Try out various methods of getting over this issue and hope one of them will actually solve it. Feel free to experiment - add timeouts, [call different endpoints][validate], [wrangle servers][wrangling], [change your IP][vpn], etc. - and report back here. 
 
+## Paper Account
+
+From: https://github.com/Voyz/ibeam/issues/152#issuecomment-2065027874 thanks to @dabrazhe
+
+> Every Live account can have a linked paper account. Only one paper account is allowed, it’s their tech limitation.
+> If your Live account is approved you can leave it non-funded, and open the linked paper one.
+
+
+
+
 [wrangling]: https://github.com/Voyz/ibeam/issues/140#issuecomment-1559518308
 [vpn]: https://github.com/Voyz/ibeam/issues/100#issuecomment-1475087279
 [validate]: https://github.com/Voyz/ibeam/issues/140#issuecomment-1568914558
