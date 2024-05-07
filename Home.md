@@ -32,6 +32,7 @@ This Wiki is the official documentation of IBeam.
 * More
   * [Troubleshooting][troubleshooting]
 
+For a Python client for IBKR Web API, consider using [IBind][ibind].
 
 ----
 #### Next
@@ -52,3 +53,4 @@ Learn about [Installation and Startup][installation-and-startup].
 
 [gateway]: https://interactivebrokers.github.io/cpwebapi/
 [issues]: https://github.com/Voyz/ibeam/issues
+[ibind]: https://github.com/Voyz/ibind
