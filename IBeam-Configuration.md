@@ -19,7 +19,7 @@ Regex used to make this table:
 | Variable name | Default value | Description |
 | ---  | ----- | --- |
 | `IBEAM_INPUTS_DIR` | /srv/inputs/ | Directory path of Inputs Directory. |
-| `IBEAM_OUTPUTS_DIR` | os.path.abspath(os.path.join(os.path.abspath(os.path.dirname(__file__)), '..', '..', 'outputs')) | Directory path of Outputs Directory. |
+| `IBEAM_OUTPUTS_DIR` | ../outputs | Directory path of Outputs Directory. |
 | `IBEAM_GATEWAY_DIR` | UNDEFINED | Path to the root of the IBKR Gateway. |
 | `IBEAM_CHROME_DRIVER_PATH` | UNDEFINED | Path to the Chrome Driver executable file. |
 | `IBEAM_GATEWAY_STARTUP` | 20 | How many seconds to wait for the Gateway to respond after its startup. |
