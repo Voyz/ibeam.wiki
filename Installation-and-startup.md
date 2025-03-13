@@ -28,7 +28,7 @@ docker run --env IBEAM_ACCOUNT=your_account123 --env IBEAM_PASSWORD=your_passwor
 
 Verify the Gateway is running inside of the container by calling:
 ```posh
-curl -X GET "https://localhost:5000/v1/api/portfolio/accounts" -k
+curl -X GET "https://localhost:5000/v1/api/iserver/auth/status" -k
 ```
 
 ### Standalone 
@@ -57,7 +57,7 @@ Additionally the following flag can be supplied with any other flags to log addi
 
 Verify the Gateway is running as standalone by calling:
 ```posh
-curl -X GET "https://localhost:5000/v1/api/portfolio/accounts" -k
+curl -X GET "https://localhost:5000/v1/api/iserver/auth/status" -k
 ```
 
 ### Once started
