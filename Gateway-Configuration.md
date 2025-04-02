@@ -13,32 +13,35 @@ proxyRemoteSsl: true
 proxyRemoteHost: "https://api.ibkr.com"
 listenPort: 5000
 listenSsl: true
+ccp: false
 svcEnvironment: "v1"
 sslCert: "vertx.jks"
 sslPwd: "mywebapi"
 authDelay: 3000
 portalBaseURL: ""
 serverOptions:
-    blockedThreadCheckInterval: 1000000
-    eventLoopPoolSize: 20
-    workerPoolSize: 20
-    maxWorkerExecuteTime: 100
-    internalBlockingPoolSize: 20
+  blockedThreadCheckInterval: 1000000
+  eventLoopPoolSize: 20
+  workerPoolSize: 20
+  maxWorkerExecuteTime: 100
+  internalBlockingPoolSize: 20
 cors:
-    origin.allowed: "*"
-    allowCredentials: false
+  origin.allowed: "*"
+  allowCredentials: false
 webApps:
-    - name: "demo"
-      index: "index.html"
+  - name: "demo"
+    index: "index.html"
 ips:
   allow:
+    - 10.*
     - 192.*
     - 131.216.*
-    - 127.0.0.1
-    - 0.0.0.0
-    - 172.17.0.*
+    - 172.17.0.* # docker internal
+    - 127.0.0.1 # localhost
+    - x.x.x.x # IP address of your machine used to call the API
   deny:
     - 212.90.324.10
+    - 0.0.0.0/0 # all other addresses
 ```
 
 ----
