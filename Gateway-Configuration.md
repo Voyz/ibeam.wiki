@@ -7,7 +7,7 @@ If using IBeam in standalone mode, you may edit the `conf.yaml` file directly in
 ----
 
 Default `conf.yaml` used by IBeam is a slightly modified version of the file that is originally distributed with the Gateway. The additions facilitate using the Gateway in a Docker container. If you provide IBeam with a custom `conf.yaml` it is recommended you use the following file as the starting point:
-```
+```yaml
 ip2loc: "US"
 proxyRemoteSsl: true
 proxyRemoteHost: "https://api.ibkr.com"
