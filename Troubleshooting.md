@@ -51,7 +51,7 @@ What we've observed so far is:
 1. There isn't any obvious fix for this. Different users suggested a variety of methods, involving calling various endpoints or adding sleep periods in order to break the loop. There's been reports of these working for some users, unfortunately, none is a definitive winner. I implement most of the ideas that are suggested in order to try them out, however there hasn't been a significant breakthrough yet.
 2. IBKR doesn't seem to want to acknowledge that it is happening and provide support to solve this. We've been letting them know for a couple of years already. We shouldn't assume malice or negligence on their side, however also we shouldn't exclude the possibility that they dislike the fact that some users automate the authentication which was intended to be executed manually, and hence refuse to address this issue. The best I can do is to ask every user to submit tickets describing this issue.
 3. There is no clear pattern on when and why this happens. Sometimes it works, sometimes it breaks for hours. There's a good amount of reports that start along the lines of 'It's been working fine for months and then one day...'.
-4. Changing your server's location (eg. [using VPN][vpn]) or [manually wrangling `conf.yaml`][wrangling] file to call a different server may help. 
+4. Changing your server's location (eg. [using VPN][vpn]), [logging into the Client Portal][client-portal-relog] or [manually wrangling `conf.yaml`][wrangling] file to call a different server may help. 
 
 Honestly, this, along with other IBKR-side issues (eg. ['Invalid username and password' error][invalid-error]) is what keeps me from upgrading IBeam to version 1.0.0, despite it being used in production by various users. I think everyone here should be aware that until the service is reliable, we're using this system acknowledging that there are and will be long and unexpected drops in connectivity to the broker. There's a good chance that for you it will work for months on end without interruption. There's a good chance that for you it will break every other day. 
 
@@ -72,9 +72,11 @@ From: https://github.com/Voyz/ibeam/issues/152#issuecomment-2065027874 thanks to
 
 [wrangling]: https://github.com/Voyz/ibeam/issues/140#issuecomment-1559518308
 [vpn]: https://github.com/Voyz/ibeam/issues/100#issuecomment-1475087279
+[client-portal-relog]: https://github.com/Voyz/ibeam/issues/267#issuecomment-3555018898
 [validate]: https://github.com/Voyz/ibeam/issues/140#issuecomment-1568914558
 [invalid-error]: https://github.com/Voyz/ibeam/issues/100#issuecomment-1475087279
 [support]: https://interactivebrokers.github.io/cpwebapi/support
+
 
 [gateway-configuration]: https://github.com/Voyz/ibeam/wiki/Gateway-Configuration
 [using-keytool]: https://github.com/Voyz/ibeam/wiki/TLS-Certificates-and-HTTPS#using-keytool
