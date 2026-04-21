@@ -6,16 +6,60 @@ Currently, there are two built-in handlers for 2FA, however IBeam also allows yo
 
 You can select which handler you want to use by setting the `IBEAM_TWO_FA_HANDLER` environment variable to:
 
+* `PYOTP` - for PyOTP Handler
 * `GOOGLE_MSG` - for Google Messages Handler
 * `EXTERNAL_REQUEST` - for External Request Handler
 * `CUSTOM_HANDLER` - for Custom 2FA Handler
 
 ## Built-in 2FA Handlers
 
-IBeam comes with two built-in 2FA handlers:
+IBeam comes with three built-in 2FA handlers:
 
+* PyOTP Handler - acquiring the code with [pyotp][pyotp] library using the TOTP secret
 * Google Messages Handler - acquiring the code from an SMS at Google Messages 
 * External Request Handler - acquiring the code through an external HTTP request
+
+#### PyOTP Handler
+
+Fully automated TOTP (Time-based One-Time Password) two-factor authentication. When IBKR prompts for a 2FA code, IBeam calls this custom handler, which generates the 6-digit TOTP code automatically using `pyotp`.
+
+The handler includes an expiry buffer: if the current TOTP code expires within 8 seconds, it waits for the next 30-second period before returning. This prevents IBKR from rejecting a code that expires during form submission.
+
+
+##### 1. Get Your TOTP Secret from IBKR
+
+Note: This could cause confusion since IBKR uses the term "IB Key" for their mobile authenticator, which generates TOTP codes internally. To use the PyotpHandler, you need the base32 secret key that IBKR generates during Secure Login System setup.
+
+1. Log in to IBKR Portal
+2. Go to "Settings" -> "Security" -> "Secure Login System (SLS)"
+3. Click "Activate" for Mobile Authentication. Do not choose IB Key.
+4. When IBKR displays the QR code for the authenticator app, look for an option to "show the secret key" (or "Can't scan the QR code?")
+5. Copy the base32-encoded secret (a string of uppercase letters and digits, like `JBSWY3DPEHPK3PXP`)
+6. Also add it to your phone's authenticator app (Google Authenticator, Authy, etc.) so you have a backup
+
+##### 2. Verifying Your Secret
+
+Before deploying, verify the secret generates valid codes:
+
+```bash
+pip install pyotp
+python3 -c "import pyotp; print(pyotp.TOTP('YOUR_SECRET_HERE').now())"
+```
+
+The output should be a 6-digit code. Confirm it matches what your authenticator app shows at the same moment.
+
+##### 3. Use with IBeam:
+
+```env
+IBEAM_TWO_FA_HANDLER=PYOTP
+IBEAM_PYOTP_SECRET=[YOUR_SECRET_HERE]
+```
+
+When successfully using PyotpHandler, during initialisation IBeam will log a message similar to:
+
+```
+PyotpHandler initialized - test code ending in 123, expires in 6s
+```
 
 #### Google Messages Handler
 
@@ -297,3 +341,4 @@ Consider contributing to IBeam. Have a look at the [Roadmap][roadmap] to get sta
 [inputs-and-outputs]: https://github.com/Voyz/ibeam/wiki/Inputs-And-Outputs
 [google-messages]: https://messages.google.com/
 [roadmap]: https://github.com/Voyz/ibeam#roadmap
+[pyotp]: https://pyauth.github.io/pyotp/
