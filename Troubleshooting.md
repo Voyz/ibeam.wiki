@@ -68,6 +68,32 @@ From: https://github.com/Voyz/ibeam/issues/152#issuecomment-2065027874 thanks to
 > If your Live account is approved you can leave it non-funded, and open the linked paper one.
 
 
+## Chrome fails to start
+
+If IBeam cannot find the Chrome or Chromium executable, set `IBEAM_CHROME_BINARY_PATH` to its location:
+
+```bash
+IBEAM_CHROME_BINARY_PATH=/usr/bin/chromium
+```
+
+This may be necessary on systems such as ARM Linux, where Chromium is available but Google Chrome is not installed in the location Selenium expects.
+
+The browser and ChromeDriver must be compatible. If the error mentions that ChromeDriver only supports a particular browser version, install matching versions or set `IBEAM_CHROME_DRIVER_PATH` to the appropriate driver.
+
+When Chrome crashes inside a container with an error such as `DevToolsActivePort file doesn't exist`, it may not have enough shared memory. Either increase the container's `/dev/shm` allocation or enable the following workaround:
+
+```bash
+IBEAM_DISABLE_DEV_SHM_USAGE=True
+```
+
+For example, Docker users can increase shared memory instead with:
+
+```bash
+docker run --shm-size=2g ...
+```
+
+Both IBeam options are disabled by default.
+
 
 
 [wrangling]: https://github.com/Voyz/ibeam/issues/140#issuecomment-1559518308
